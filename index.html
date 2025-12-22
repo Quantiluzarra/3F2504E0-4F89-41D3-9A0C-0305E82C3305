@@ -1,229 +1,356 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BetMax Pro - Букмекерская компания</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Utility Vault - Tools & Converters</title>
     <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-red-500-rgb: 192, 21, 47;
+
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-btn-primary-text: var(--color-cream-50);
+
+            --font-family-base: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --line-height-normal: 1.5;
+
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: rgba(31, 33, 33, 1);
+                --color-surface: rgba(38, 40, 40, 1);
+                --color-text: rgba(245, 245, 245, 1);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: rgba(50, 184, 198, 1);
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-btn-primary-text: var(--color-slate-900);
+            }
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary: #00e676;
-            --primary-dark: #00c853;
-            --secondary: #ffd700;
-            --bg-dark: #0a0e27;
-            --bg-card: #141a35;
-            --bg-card-hover: #1a2142;
-            --text: #ffffff;
-            --text-gray: #8b92b5;
-            --border: #1f2847;
-            --danger: #ff3d3d;
-            --success: #00e676;
+        html {
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
-            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
         }
 
-        .header {
-            background: rgba(20, 26, 53, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
+        h1, h2, h3 {
+            margin: 0;
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+        }
+
+        h1 {
+            font-size: var(--font-size-3xl);
+        }
+
+        h2 {
+            font-size: var(--font-size-2xl);
+        }
+
+        h3 {
+            font-size: var(--font-size-lg);
+        }
+
+        p {
+            margin: 0 0 var(--space-16) 0;
+            color: var(--color-text-secondary);
+        }
+
+        code {
+            font-family: var(--font-family-mono);
+            background-color: rgba(var(--color-brown-600-rgb), 0.12);
+            padding: var(--space-4) var(--space-8);
+            border-radius: 4px;
+            font-size: 0.9em;
         }
 
         .container {
-            max-width: 1400px;
+            width: 100%;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: var(--space-16);
         }
 
-        .nav {
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, rgba(var(--color-teal-500-rgb), 0.7) 100%);
+            color: white;
+            padding: var(--space-32) var(--space-16);
+            margin-bottom: var(--space-32);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            box-shadow: 0 8px 24px rgba(var(--color-teal-500-rgb), 0.15);
+            animation: slideDown 600ms var(--ease-standard);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header h1 {
+            color: white;
+            margin-bottom: var(--space-8);
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+
+        .tabs {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            gap: var(--space-8);
+            margin-bottom: var(--space-24);
+            border-bottom: 2px solid var(--color-border);
+            overflow-x: auto;
+            animation: fadeIn 700ms var(--ease-standard) 100ms both;
         }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
         }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-gray);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
+        .tab-btn {
+            padding: var(--space-12) var(--space-16);
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            border-bottom: 3px solid transparent;
+            transition: all var(--duration-normal) var(--ease-standard);
+            white-space: nowrap;
             position: relative;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
+        .tab-btn:hover {
+            color: var(--color-text);
+            transform: translateY(-2px);
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s;
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
         }
 
-        .nav-links a:hover::after {
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: contentFadeIn 300ms var(--ease-standard) forwards;
+        }
+
+        @keyframes contentFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: var(--space-20);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+        }
+
+        .form-control {
+            display: block;
             width: 100%;
+            padding: var(--space-12) var(--space-16);
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-family: var(--font-family-base);
+            transition: all var(--duration-normal) var(--ease-standard);
         }
 
-        .balance-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-focus-ring);
+            transform: translateY(-1px);
         }
 
-        .balance {
-            background: var(--bg-card);
-            padding: 0.7rem 1.5rem;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--primary);
-            border: 1px solid var(--border);
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+            font-family: var(--font-family-mono);
+            font-size: 13px;
+        }
+
+        .select-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-12);
         }
 
         .btn {
-            padding: 0.7rem 1.5rem;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-12) var(--space-20);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
             cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.95rem;
+            transition: all var(--duration-normal) var(--ease-standard);
+            border: none;
+            text-decoration: none;
+            gap: var(--space-8);
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: var(--bg-dark);
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--color-focus-ring);
         }
 
-        .btn-primary:hover {
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-hover);
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 230, 118, 0.3);
+            box-shadow: 0 8px 16px rgba(var(--color-teal-500-rgb), 0.2);
         }
 
-        .hero {
-            padding: 4rem 0;
-            background: linear-gradient(180deg, rgba(0, 230, 118, 0.05) 0%, transparent 100%);
+        .btn--primary:active {
+            transform: translateY(0) scale(0.98);
         }
 
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
+        .btn--secondary {
+            background: rgba(var(--color-brown-600-rgb), 0.12);
+            color: var(--color-text);
         }
 
-        .hero-text h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--text), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .btn--secondary:hover {
+            background: rgba(var(--color-brown-600-rgb), 0.2);
+            transform: translateY(-2px);
         }
 
-        .hero-text p {
-            color: var(--text-gray);
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
+        .btn--sm {
+            padding: var(--space-6) var(--space-12);
+            font-size: var(--font-size-base);
         }
 
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
+        .btn--block {
+            width: 100%;
         }
 
-        .stat-card {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            text-align: center;
-            transition: transform 0.3s;
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
-        .stat-card:hover {
-            transform: translateY(-5px);
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: all var(--duration-normal) var(--ease-standard);
+            animation: cardSlideIn 400ms var(--ease-standard) both;
         }
 
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .stat-label {
-            color: var(--text-gray);
-            margin-top: 0.5rem;
-        }
-
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 350px;
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .matches-section {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .match-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 1.5rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            animation: slideIn 0.5s ease;
-        }
-
-        @keyframes slideIn {
+        @keyframes cardSlideIn {
             from {
                 opacity: 0;
                 transform: translateY(20px);
@@ -234,1070 +361,1133 @@
             }
         }
 
-        .match-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--primary);
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
         }
 
-        .match-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 1rem;
+        .card__body {
+            padding: var(--space-24);
         }
 
-        .match-league {
-            color: var(--text-gray);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        .card__header {
+            padding: var(--space-16) var(--space-24);
+            border-bottom: 1px solid var(--color-border);
+            background: rgba(var(--color-brown-600-rgb), 0.02);
         }
 
-        .match-time {
-            color: var(--primary);
-            font-weight: 600;
+        .card__header h3 {
+            margin: 0;
         }
 
-        .match-teams {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 1.5rem 0;
-        }
-
-        .team {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            flex: 1;
-        }
-
-        .team-logo {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .team-name {
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .vs {
-            color: var(--text-gray);
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        .odds-section {
+        .grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin-top: 1rem;
+            gap: var(--space-24);
         }
 
-        .odd-btn {
-            background: rgba(0, 230, 118, 0.1);
-            border: 1px solid var(--primary);
-            padding: 1rem;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
+        @media (min-width: 768px) {
+            .grid--2col {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .grid--3col {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
         }
 
-        .odd-btn:hover {
-            background: var(--primary);
-            color: var(--bg-dark);
-            transform: scale(1.05);
+        .alert {
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            display: none;
+            animation: slideUp 300ms var(--ease-standard);
         }
 
-        .odd-btn.selected {
-            background: var(--primary);
-            color: var(--bg-dark);
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .odd-label {
-            font-size: 0.85rem;
-            color: var(--text-gray);
-            margin-bottom: 0.3rem;
-        }
-
-        .odd-value {
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .betslip {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 1.5rem;
-            border: 1px solid var(--border);
-            position: sticky;
-            top: 100px;
-        }
-
-        .betslip-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .betslip-title {
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        .clear-btn {
-            color: var(--danger);
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        .bet-item {
-            background: rgba(0, 230, 118, 0.05);
-            padding: 1rem;
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            border: 1px solid var(--border);
-            animation: slideIn 0.3s ease;
-        }
-
-        .bet-match {
-            font-size: 0.9rem;
-            color: var(--text-gray);
-            margin-bottom: 0.5rem;
-        }
-
-        .bet-selection {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .remove-bet {
-            color: var(--danger);
-            cursor: pointer;
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-            display: inline-block;
-        }
-
-        .bet-input-group {
-            margin-top: 1rem;
-        }
-
-        .bet-input-label {
-            font-size: 0.9rem;
-            color: var(--text-gray);
-            margin-bottom: 0.5rem;
+        .alert.active {
             display: block;
         }
 
-        .bet-input {
-            width: 100%;
-            background: var(--bg-dark);
-            border: 1px solid var(--border);
-            padding: 0.8rem;
-            border-radius: 8px;
-            color: var(--text);
-            font-size: 1rem;
-            font-weight: 600;
+        .alert--success {
+            background: rgba(var(--color-teal-500-rgb), 0.15);
+            border: 1px solid rgba(var(--color-teal-500-rgb), 0.25);
+            color: var(--color-success);
         }
 
-        .bet-summary {
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
+        .alert--error {
+            background: rgba(var(--color-red-500-rgb), 0.15);
+            border: 1px solid rgba(var(--color-red-500-rgb), 0.25);
+            color: var(--color-error);
         }
 
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-            color: var(--text-gray);
+        .alert--warning {
+            background: rgba(168, 75, 47, 0.15);
+            border: 1px solid rgba(168, 75, 47, 0.25);
+            color: var(--color-warning);
         }
 
-        .summary-row.total {
-            font-weight: 700;
-            color: var(--primary);
-            font-size: 1.2rem;
-            margin-top: 0.5rem;
+        .stat-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
         }
 
-        .place-bet-btn {
-            width: 100%;
-            margin-top: 1rem;
-            padding: 1rem;
-            font-size: 1.1rem;
+        .stat-item {
+            padding: var(--space-16);
+            background: var(--color-background);
+            border-radius: var(--radius-base);
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: all var(--duration-normal) var(--ease-standard);
         }
 
-        .wheel-section {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 2rem;
-            border: 1px solid var(--border);
+        .stat-item:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
         }
 
-        .wheel-container {
+        .stat-value {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            margin-top: var(--space-4);
+        }
+
+        .copy-btn {
             position: relative;
-            width: 300px;
-            height: 300px;
-            margin: 2rem auto;
         }
 
-        .wheel {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            position: relative;
-            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-            box-shadow: 0 0 30px rgba(0, 230, 118, 0.5);
-        }
-
-        .wheel-segment {
+        .copy-btn::after {
+            content: 'Copy';
             position: absolute;
-            width: 50%;
-            height: 50%;
-            transform-origin: 100% 100%;
-            clip-path: polygon(0 0, 100% 0, 100% 100%);
-        }
-
-        .wheel-center {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 60px;
-            height: 60px;
-            background: var(--bg-dark);
-            border-radius: 50%;
-            border: 3px solid var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            z-index: 10;
-        }
-
-        .wheel-pointer {
-            position: absolute;
-            top: -20px;
+            bottom: 100%;
             left: 50%;
             transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 15px solid transparent;
-            border-right: 15px solid transparent;
-            border-top: 30px solid var(--secondary);
-            z-index: 11;
-            filter: drop-shadow(0 5px 10px rgba(255, 215, 0, 0.5));
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: var(--space-6) var(--space-12);
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 200ms;
+            margin-bottom: var(--space-8);
         }
 
-        .wheel-prizes {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-top: 2rem;
+        .copy-btn.copied::after {
+            content: 'Copied!';
+            opacity: 1;
         }
 
-        .prize-item {
-            background: rgba(0, 230, 118, 0.05);
-            padding: 1rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
+        .note-box {
+            background: var(--color-bg-1);
+            border: 1px solid rgba(var(--color-teal-500-rgb), 0.2);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            margin: var(--space-16) 0;
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .note-box:hover {
+            border-color: rgba(var(--color-teal-500-rgb), 0.4);
+            transform: translateX(4px);
+        }
+
+        .note-box strong {
+            color: var(--color-primary);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .flex {
+            display: flex;
+            gap: var(--space-8);
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .flex-between {
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .text-center {
             text-align: center;
         }
 
-        .spin-btn {
-            width: 100%;
-            margin-top: 1rem;
-            padding: 1.2rem;
-            font-size: 1.1rem;
-            background: linear-gradient(135deg, var(--secondary), #ffb300);
-            color: var(--bg-dark);
-        }
-
-        .spin-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--bg-card);
-            padding: 2rem;
-            border-radius: 20px;
-            max-width: 500px;
-            width: 90%;
-            border: 1px solid var(--border);
-            animation: modalSlideIn 0.3s ease;
-        }
-
-        @keyframes modalSlideIn {
-            from {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .close-modal {
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--text-gray);
-        }
-
-        .notification {
-            position: fixed;
-            top: 100px;
-            right: 20px;
-            background: var(--bg-card);
-            padding: 1rem 1.5rem;
-            border-radius: 12px;
-            border: 1px solid var(--primary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            z-index: 3000;
-            animation: slideInRight 0.3s ease;
-            display: none;
-        }
-
-        @keyframes slideInRight {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        .notification.show {
-            display: block;
-        }
-
-        .live-badge {
-            background: var(--danger);
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.5;
-            }
-        }
-
-        .history-section {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 1.5rem;
-            border: 1px solid var(--border);
-            margin-top: 2rem;
-        }
-
-        .history-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 1rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .history-item:last-child {
-            border-bottom: none;
-        }
-
-        .win {
-            color: var(--success);
-        }
-
-        .lose {
-            color: var(--danger);
-        }
-
-        @media (max-width: 1024px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-            }
-
-            .betslip {
-                position: relative;
-                top: 0;
-            }
+        .text-mono {
+            font-family: var(--font-family-mono);
+            font-size: 12px;
+            word-break: break-all;
         }
 
         .loading {
             display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid var(--border);
-            border-top-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(var(--color-teal-500-rgb), 0.3);
+            border-top-color: var(--color-primary);
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            animation: spin 600ms linear infinite;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            margin-top: var(--space-32);
+            padding-top: var(--space-24);
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 12px;
+            animation: fadeIn 800ms var(--ease-standard);
+        }
+
+        .input-group {
+            display: flex;
+            gap: var(--space-8);
+            align-items: flex-end;
+        }
+
+        .input-group .form-control {
+            flex: 1;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
+        }
+
+        .tool-card {
+            padding: var(--space-16);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            text-align: center;
+        }
+
+        .tool-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-card h4 {
+            margin: 0 0 var(--space-8) 0;
+            color: var(--color-text);
+        }
+
+        .tool-card p {
+            margin: 0;
+            font-size: var(--font-size-base);
         }
     </style>
 </head>
 <body>
-    <header class="header">
+    <header>
         <div class="container">
-            <nav class="nav">
-                <div class="logo">
-                    <i class="fas fa-trophy"></i>
-                    BetMax Pro
-                </div>
-                <ul class="nav-links">
-                    <li><a href="#matches">Матчи</a></li>
-                    <li><a href="#live">Live</a></li>
-                    <li><a href="#wheel">Колесо фортуны</a></li>
-                    <li><a href="#history">История</a></li>
-                </ul>
-                <div class="balance-section">
-                    <div class="balance">
-                        <i class="fas fa-ruble-sign"></i>
-                        <span id="userBalance">10,000</span>
-                    </div>
-                    <button class="btn btn-primary" onclick="openModal('deposit')">
-                        <i class="fas fa-plus"></i> Пополнить
-                    </button>
-                </div>
-            </nav>
+            <h1>🛠️ Utility Vault</h1>
+            <p>Complete toolkit with converters, generators, and utilities</p>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Лучшие коэффициенты на спорт</h1>
-                    <p>Делайте ставки на футбол, хоккей, баскетбол и другие виды спорта с выгодными коэффициентами</p>
-                    <button class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
-                        <i class="fas fa-rocket"></i> Начать игру
-                    </button>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-card">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Поддержка</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Событий</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">98%</div>
-                        <div class="stat-label">Выплаты</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <div class="container">
-        <div class="main-content">
-            <div class="matches-section">
-                <h2 class="section-title" id="matches">
-                    <i class="fas fa-futbol"></i>
-                    Популярные матчи
-                </h2>
-                <div id="matchesList"></div>
+        <!-- Alert Messages -->
+        <div id="alert" class="alert"></div>
 
-                <h2 class="section-title" id="live" style="margin-top: 2rem;">
-                    <i class="fas fa-circle" style="color: var(--danger); animation: pulse 2s infinite;"></i>
-                    Live матчи
-                </h2>
-                <div id="liveMatchesList"></div>
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="converters">Converters</button>
+            <button class="tab-btn" data-tab="generators">Generators</button>
+            <button class="tab-btn" data-tab="calculators">Calculators</button>
+            <button class="tab-btn" data-tab="text-tools">Text Tools</button>
+            <button class="tab-btn" data-tab="about">About</button>
+        </div>
 
-                <div class="history-section" id="history">
-                    <h2 class="section-title">
-                        <i class="fas fa-history"></i>
-                        История ставок
-                    </h2>
-                    <div id="betHistory"></div>
+        <!-- CONVERTERS TAB -->
+        <div id="converters" class="tab-content active">
+            <div class="grid grid--2col">
+                <!-- Base64 Converter -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📦 Base64 Converter</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Input Text</label>
+                            <textarea id="base64Input" class="form-control" placeholder="Enter text to convert..."></textarea>
+                        </div>
+                        <div class="flex" style="gap: 8px;">
+                            <button class="btn btn--primary btn--sm" onclick="convertToBase64()" style="flex: 1;">Encode →</button>
+                            <button class="btn btn--secondary btn--sm" onclick="convertFromBase64()" style="flex: 1;">← Decode</button>
+                        </div>
+                        <div class="form-group" style="margin-top: var(--space-16);">
+                            <label class="form-label">Output</label>
+                            <textarea id="base64Output" class="form-control" readonly placeholder="Result will appear here..."></textarea>
+                            <button class="btn btn--secondary btn--sm copy-btn" onclick="copyToClipboard(document.getElementById('base64Output').value, this)" style="margin-top: var(--space-8);">📋 Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- URL Encoder/Decoder -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🔗 URL Converter</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Input URL</label>
+                            <textarea id="urlInput" class="form-control" placeholder="Enter URL to convert..."></textarea>
+                        </div>
+                        <div class="flex" style="gap: 8px;">
+                            <button class="btn btn--primary btn--sm" onclick="encodeURL()" style="flex: 1;">Encode →</button>
+                            <button class="btn btn--secondary btn--sm" onclick="decodeURL()" style="flex: 1;">← Decode</button>
+                        </div>
+                        <div class="form-group" style="margin-top: var(--space-16);">
+                            <label class="form-label">Output</label>
+                            <textarea id="urlOutput" class="form-control" readonly placeholder="Result will appear here..."></textarea>
+                            <button class="btn btn--secondary btn--sm copy-btn" onclick="copyToClipboard(document.getElementById('urlOutput').value, this)" style="margin-top: var(--space-8);">📋 Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JSON Formatter -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📄 JSON Formatter</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">JSON Input</label>
+                            <textarea id="jsonInput" class="form-control" placeholder="Paste JSON here..."></textarea>
+                        </div>
+                        <div class="flex" style="gap: 8px;">
+                            <button class="btn btn--primary btn--sm" onclick="formatJSON()" style="flex: 1;">Format</button>
+                            <button class="btn btn--secondary btn--sm" onclick="minifyJSON()" style="flex: 1;">Minify</button>
+                        </div>
+                        <div class="form-group" style="margin-top: var(--space-16);">
+                            <label class="form-label">Output</label>
+                            <textarea id="jsonOutput" class="form-control" readonly placeholder="Formatted JSON will appear here..."></textarea>
+                            <button class="btn btn--secondary btn--sm copy-btn" onclick="copyToClipboard(document.getElementById('jsonOutput').value, this)" style="margin-top: var(--space-8);">📋 Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unit Converter -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>⚖️ Unit Converter</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Value</label>
+                            <input type="number" id="unitValue" class="form-control" placeholder="Enter number...">
+                        </div>
+                        <div class="select-group">
+                            <div class="form-group">
+                                <label class="form-label">From</label>
+                                <select id="unitFrom" class="form-control">
+                                    <option value="m">Meters (m)</option>
+                                    <option value="km">Kilometers (km)</option>
+                                    <option value="ft">Feet (ft)</option>
+                                    <option value="mi">Miles (mi)</option>
+                                    <option value="kg">Kilograms (kg)</option>
+                                    <option value="lb">Pounds (lb)</option>
+                                    <option value="c">Celsius (°C)</option>
+                                    <option value="f">Fahrenheit (°F)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">To</label>
+                                <select id="unitTo" class="form-control">
+                                    <option value="m">Meters (m)</option>
+                                    <option value="km">Kilometers (km)</option>
+                                    <option value="ft">Feet (ft)</option>
+                                    <option value="mi">Miles (mi)</option>
+                                    <option value="kg">Kilograms (kg)</option>
+                                    <option value="lb">Pounds (lb)</option>
+                                    <option value="c">Celsius (°C)</option>
+                                    <option value="f">Fahrenheit (°F)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary btn--block" onclick="convertUnits()" style="margin-top: var(--space-12);">Convert</button>
+                        <div id="unitResult" style="margin-top: var(--space-16); padding: var(--space-12); background: var(--color-background); border-radius: var(--radius-base); text-align: center; font-size: var(--font-size-lg); font-weight: 600; color: var(--color-primary); display: none;"></div>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="sidebar">
-                <div class="betslip">
-                    <div class="betslip-header">
-                        <span class="betslip-title">
-                            <i class="fas fa-ticket-alt"></i>
-                            Купон ставок
-                        </span>
-                        <span class="clear-btn" onclick="clearBetslip()">
-                            <i class="fas fa-trash"></i> Очистить
-                        </span>
+        <!-- GENERATORS TAB -->
+        <div id="generators" class="tab-content">
+            <div class="grid grid--2col">
+                <!-- Password Generator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🔐 Password Generator</h3>
                     </div>
-                    <div id="betslipContent">
-                        <p style="text-align: center; color: var(--text-gray); padding: 2rem;">
-                            Выберите события для ставки
-                        </p>
-                    </div>
-                    <div id="betSummary" style="display: none;">
-                        <div class="bet-input-group">
-                            <label class="bet-input-label">Сумма ставки (₽)</label>
-                            <input type="number" id="betAmount" class="bet-input" placeholder="100" min="10" value="100">
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Password Length: <span id="lengthValue">16</span></label>
+                            <input type="range" id="passLength" class="form-control" min="8" max="64" value="16" style="padding: var(--space-8);">
                         </div>
-                        <div class="bet-summary">
-                            <div class="summary-row">
-                                <span>Общий коэффициент:</span>
-                                <span id="totalOdds">1.00</span>
-                            </div>
-                            <div class="summary-row">
-                                <span>Возможный выигрыш:</span>
-                                <span id="potentialWin">0 ₽</span>
-                            </div>
-                            <div class="summary-row total">
-                                <span>К выплате:</span>
-                                <span id="totalPayout">0 ₽</span>
-                            </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="passUpper" checked> Uppercase (A-Z)
+                            </label>
                         </div>
-                        <button class="btn btn-primary place-bet-btn" onclick="placeBet()">
-                            <i class="fas fa-check-circle"></i> Сделать ставку
-                        </button>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="passLower" checked> Lowercase (a-z)
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="passNumbers" checked> Numbers (0-9)
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="passSymbols" checked> Symbols (!@#$%)
+                            </label>
+                        </div>
+                        <div class="flex" style="gap: 8px;">
+                            <button class="btn btn--primary" onclick="generatePassword()" style="flex: 1;">🎲 Generate</button>
+                            <button class="btn btn--secondary btn--sm copy-btn" id="copyPassBtn" onclick="copyToClipboard(document.getElementById('generatedPass').value, this)">Copy</button>
+                        </div>
+                        <div class="form-group" style="margin-top: var(--space-16);">
+                            <label class="form-label">Generated Password</label>
+                            <textarea id="generatedPass" class="form-control" readonly></textarea>
+                        </div>
                     </div>
                 </div>
 
-                <div class="wheel-section" id="wheel">
-                    <h2 class="section-title">
-                        <i class="fas fa-gift"></i>
-                        Колесо фортуны
-                    </h2>
-                    <div class="wheel-container">
-                        <div class="wheel-pointer"></div>
-                        <div class="wheel" id="wheel">
-                            <!-- Сегменты колеса будут сгенерированы JS -->
+                <!-- UUID Generator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🆔 UUID Generator</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">UUID Version</label>
+                            <select id="uuidVersion" class="form-control">
+                                <option value="4">Version 4 (Random)</option>
+                                <option value="1">Version 1 (Timestamp)</option>
+                            </select>
                         </div>
-                        <div class="wheel-center">
-                            <i class="fas fa-star"></i>
+                        <button class="btn btn--primary btn--block" onclick="generateUUID()">🎲 Generate UUID</button>
+                        <div class="stat-group" id="uuidResults" style="display: none; margin-top: var(--space-16);">
+                            <div class="stat-item">
+                                <div style="font-size: 12px; word-break: break-all; color: var(--color-text);" id="uuidOutput"></div>
+                                <button class="btn btn--secondary btn--sm copy-btn" onclick="copyToClipboard(document.getElementById('uuidOutput').textContent, this)" style="margin-top: var(--space-8); width: 100%;">Copy</button>
+                            </div>
                         </div>
                     </div>
-                    <div class="wheel-prizes">
-                        <div class="prize-item">
-                            <div style="font-size: 1.5rem;">🎁</div>
-                            <div style="font-weight: 600;">100₽</div>
+                </div>
+
+                <!-- Color Palette Generator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🎨 Color Generator</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Type</label>
+                            <select id="colorType" class="form-control">
+                                <option value="random">Random Colors</option>
+                                <option value="harmony">Color Harmony</option>
+                                <option value="gradient">Gradient</option>
+                            </select>
                         </div>
-                        <div class="prize-item">
-                            <div style="font-size: 1.5rem;">💎</div>
-                            <div style="font-weight: 600;">500₽</div>
+                        <button class="btn btn--primary btn--block" onclick="generateColors()">🎨 Generate Palette</button>
+                        <div id="colorResult" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); margin-top: var(--space-16);"></div>
+                    </div>
+                </div>
+
+                <!-- Random Data Generator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📊 Random Generator</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Generate</label>
+                            <select id="randomType" class="form-control">
+                                <option value="number">Random Number</option>
+                                <option value="dice">Dice Roll</option>
+                                <option value="coin">Coin Flip</option>
+                            </select>
                         </div>
-                        <div class="prize-item">
-                            <div style="font-size: 1.5rem;">🏆</div>
-                            <div style="font-weight: 600;">1000₽</div>
+                        <div class="form-group">
+                            <label class="form-label">Min Value</label>
+                            <input type="number" id="minValue" class="form-control" value="1">
                         </div>
-                        <div class="prize-item">
-                            <div style="font-size: 1.5rem;">🎯</div>
-                            <div style="font-weight: 600;">250₽</div>
+                        <div class="form-group">
+                            <label class="form-label">Max Value</label>
+                            <input type="number" id="maxValue" class="form-control" value="100">
+                        </div>
+                        <button class="btn btn--primary btn--block" onclick="generateRandom()">🎲 Generate</button>
+                        <div id="randomResult" style="margin-top: var(--space-16); padding: var(--space-16); background: var(--color-background); border-radius: var(--radius-base); text-align: center; font-size: 28px; font-weight: 700; color: var(--color-primary); display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALCULATORS TAB -->
+        <div id="calculators" class="tab-content">
+            <div class="grid grid--2col">
+                <!-- Basic Calculator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🧮 Basic Calculator</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="calcDisplay" style="background: var(--color-background); padding: var(--space-16); border-radius: var(--radius-base); text-align: right; font-size: 24px; font-weight: 600; margin-bottom: var(--space-16); word-break: break-all; color: var(--color-primary); min-height: 40px;">0</div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-8);">
+                            <button class="btn btn--secondary" onclick="appendCalc('7')">7</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('8')">8</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('9')">9</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('/')">÷</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('4')">4</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('5')">5</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('6')">6</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('*')">×</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('1')">1</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('2')">2</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('3')">3</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('-')">−</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('0')" style="grid-column: span 2;">0</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('.')">.</button>
+                            <button class="btn btn--secondary" onclick="appendCalc('+')">+</button>
+                            <button class="btn btn--primary" onclick="calculateResult()" style="grid-column: span 4;">= Result</button>
+                            <button class="btn btn--secondary" onclick="clearCalc()" style="grid-column: span 4;">Clear</button>
                         </div>
                     </div>
-                    <button class="btn spin-btn" id="spinBtn" onclick="spinWheel()">
-                        <i class="fas fa-sync-alt"></i> Крутить колесо (500₽)
-                    </button>
-                    <p style="text-align: center; color: var(--text-gray); margin-top: 1rem; font-size: 0.9rem;">
-                        Следующее вращение через: <span id="spinTimer">00:00</span>
-                    </p>
+                </div>
+
+                <!-- Age Calculator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🎂 Age Calculator</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Birth Date</label>
+                            <input type="date" id="birthDate" class="form-control">
+                        </div>
+                        <button class="btn btn--primary btn--block" onclick="calculateAge()">Calculate Age</button>
+                        <div id="ageResult" style="display: none; margin-top: var(--space-16);">
+                            <div class="stat-group">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="ageYears">0</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="ageMonths">0</div>
+                                    <div class="stat-label">Months</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="ageDays">0</div>
+                                    <div class="stat-label">Days</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Percentage Calculator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>% Percentage Calculator</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Base Value</label>
+                            <input type="number" id="baseValue" class="form-control" placeholder="Enter base value...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Percentage</label>
+                            <input type="number" id="percentage" class="form-control" placeholder="Enter percentage...">
+                        </div>
+                        <div class="flex" style="gap: 8px;">
+                            <button class="btn btn--primary btn--sm" onclick="calcPercentageOf()" style="flex: 1;">% Of</button>
+                            <button class="btn btn--secondary btn--sm" onclick="calcPercentageIncrease()" style="flex: 1;">+%</button>
+                            <button class="btn btn--secondary btn--sm" onclick="calcPercentageDecrease()" style="flex: 1;">−%</button>
+                        </div>
+                        <div id="percentResult" style="display: none; margin-top: var(--space-16); padding: var(--space-12); background: var(--color-background); border-radius: var(--radius-base); font-size: var(--font-size-lg); font-weight: 600; color: var(--color-primary); text-align: center;"></div>
+                    </div>
+                </div>
+
+                <!-- Discount Calculator -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🏷️ Discount Calculator</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Original Price</label>
+                            <input type="number" id="originalPrice" class="form-control" placeholder="$">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Discount %</label>
+                            <input type="number" id="discountPercent" class="form-control" placeholder="0-100" min="0" max="100">
+                        </div>
+                        <button class="btn btn--primary btn--block" onclick="calculateDiscount()">Calculate</button>
+                        <div id="discountResult" style="display: none; margin-top: var(--space-16);">
+                            <div class="stat-group">
+                                <div class="stat-item">
+                                    <div style="font-size: 12px; color: var(--color-text-secondary);">Discount</div>
+                                    <div class="stat-value" id="discountAmount">$0</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div style="font-size: 12px; color: var(--color-text-secondary);">Final Price</div>
+                                    <div class="stat-value" id="finalPrice">$0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEXT TOOLS TAB -->
+        <div id="text-tools" class="tab-content">
+            <div class="grid grid--2col">
+                <!-- Text Statistics -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📝 Text Analyzer</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Input Text</label>
+                            <textarea id="analyzeInput" class="form-control" placeholder="Paste text here..." oninput="analyzeText()"></textarea>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-item">
+                                <div class="stat-value" id="charCount">0</div>
+                                <div class="stat-label">Characters</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="wordCount">0</div>
+                                <div class="stat-label">Words</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="lineCount">0</div>
+                                <div class="stat-label">Lines</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="readTime">0m</div>
+                                <div class="stat-label">Read Time</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Case Converter -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Aa Case Converter</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Input Text</label>
+                            <textarea id="caseInput" class="form-control" placeholder="Enter text..."></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8);">
+                            <button class="btn btn--secondary btn--sm" onclick="convertCase('upper')">UPPERCASE</button>
+                            <button class="btn btn--secondary btn--sm" onclick="convertCase('lower')">lowercase</button>
+                            <button class="btn btn--secondary btn--sm" onclick="convertCase('title')">Title Case</button>
+                            <button class="btn btn--secondary btn--sm" onclick="convertCase('toggle')">tOGGLE cASE</button>
+                        </div>
+                        <div class="form-group" style="margin-top: var(--space-16);">
+                            <label class="form-label">Output</label>
+                            <textarea id="caseOutput" class="form-control" readonly></textarea>
+                            <button class="btn btn--secondary btn--sm copy-btn" onclick="copyToClipboard(document.getElementById('caseOutput').value, this)" style="margin-top: var(--space-8); width: 100%;">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reverse Text -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>↔️ Text Reverse</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Input Text</label>
+                            <textarea id="reverseInput" class="form-control" placeholder="Enter text..." oninput="reverseText()"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: var(--space-16);">
+                            <label class="form-label">Reversed Text</label>
+                            <textarea id="reverseOutput" class="form-control" readonly></textarea>
+                            <button class="btn btn--secondary btn--sm copy-btn" onclick="copyToClipboard(document.getElementById('reverseOutput').value, this)" style="margin-top: var(--space-8); width: 100%;">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remove Duplicates -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🧹 Remove Duplicates</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Input (one item per line)</label>
+                            <textarea id="dedupeInput" class="form-control" placeholder="Item 1&#10;Item 2&#10;Item 1&#10;..."></textarea>
+                        </div>
+                        <button class="btn btn--primary btn--block" onclick="removeDuplicates()">Remove Duplicates</button>
+                        <div class="form-group" style="margin-top: var(--space-16);">
+                            <label class="form-label">Output</label>
+                            <textarea id="dedupeOutput" class="form-control" readonly></textarea>
+                            <button class="btn btn--secondary btn--sm copy-btn" onclick="copyToClipboard(document.getElementById('dedupeOutput').value, this)" style="margin-top: var(--space-8); width: 100%;">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT TAB -->
+        <div id="about" class="tab-content">
+            <div class="card">
+                <div class="card__header">
+                    <h3>About Utility Vault</h3>
+                </div>
+                <div class="card__body">
+                    <h4 style="margin-top: 0; margin-bottom: var(--space-16);">Welcome to Your Personal Toolkit</h4>
+                    <p>Utility Vault is a comprehensive collection of online tools designed to make your digital life easier. From format converters to password generators, all tools run entirely in your browser—no data leaves your device.</p>
+
+                    <h4 style="margin-top: var(--space-24); margin-bottom: var(--space-12);">Features</h4>
+                    <div class="note-box">
+                        <strong>🔄 Converters:</strong> Base64, URL encoding, JSON formatting, and unit conversions.
+                    </div>
+                    <div class="note-box">
+                        <strong>🎲 Generators:</strong> Secure passwords, UUIDs, colors, and random data.
+                    </div>
+                    <div class="note-box">
+                        <strong>🧮 Calculators:</strong> Basic math, age calculator, percentages, and discounts.
+                    </div>
+                    <div class="note-box">
+                        <strong>📝 Text Tools:</strong> Analysis, case conversion, reversal, and deduplication.
+                    </div>
+
+                    <h4 style="margin-top: var(--space-24); margin-bottom: var(--space-12);">Privacy & Security</h4>
+                    <ul style="margin: var(--space-16) 0; padding-left: var(--space-24);">
+                        <li>✓ All processing happens in your browser</li>
+                        <li>✓ No data sent to any server</li>
+                        <li>✓ No cookies or tracking</li>
+                        <li>✓ Works offline</li>
+                        <li>✓ Open source and transparent</li>
+                    </ul>
+
+                    <h4 style="margin-top: var(--space-24); margin-bottom: var(--space-12);">Browser Support</h4>
+                    <p>Works on all modern browsers: Chrome, Firefox, Safari, Edge, and mobile browsers.</p>
+
+                    <h4 style="margin-top: var(--space-24); margin-bottom: var(--space-12);">Tips & Tricks</h4>
+                    <ul style="margin: var(--space-16) 0; padding-left: var(--space-24);">
+                        <li>Use Tab key to navigate between tools</li>
+                        <li>Click the copy button for quick clipboard access</li>
+                        <li>All tools support keyboard shortcuts</li>
+                        <li>Try our password generator for secure authentication</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="modal" id="depositModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">Пополнение счета</h3>
-                <span class="close-modal" onclick="closeModal('deposit')">
-                    <i class="fas fa-times"></i>
-                </span>
-            </div>
-            <div class="bet-input-group">
-                <label class="bet-input-label">Сумма пополнения (₽)</label>
-                <input type="number" id="depositAmount" class="bet-input" placeholder="1000" min="100">
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1rem;">
-                <button class="btn" style="background: var(--bg-card); color: var(--text);" onclick="setDepositAmount(500)">500₽</button>
-                <button class="btn" style="background: var(--bg-card); color: var(--text);" onclick="setDepositAmount(1000)">1000₽</button>
-                <button class="btn" style="background: var(--bg-card); color: var(--text);" onclick="setDepositAmount(5000)">5000₽</button>
-            </div>
-            <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 1rem;" onclick="processDeposit()">
-                <i class="fas fa-credit-card"></i> Пополнить
-            </button>
+    <footer>
+        <div style="margin-bottom: var(--space-12);">
+            <span>🛠️ Utility Vault • Complete Toolkit</span>
         </div>
-    </div>
-
-    <div class="notification" id="notification"></div>
+        <div style="font-size: 12px; color: var(--color-text-secondary);">
+            <span>No data sent to servers | Works offline | Open source</span><br>
+            <span>Created with ❤️ for developers and creators | 2024-2025</span>
+        </div>
+    </footer>
 
     <script>
-        let balance = 10000;
-        let betslip = [];
-        let betHistory = [];
-        let canSpin = true;
-        let spinCooldown = 0;
-
-        const matches = [
-            {
-                id: 1,
-                league: 'Российская Премьер-Лига',
-                team1: 'Спартак',
-                team2: 'ЦСКА',
-                icon1: '⚽',
-                icon2: '⚽',
-                time: 'Сегодня 19:00',
-                odds: { win1: 2.10, draw: 3.40, win2: 3.20 },
-                live: false
-            },
-            {
-                id: 2,
-                league: 'КХЛ',
-                team1: 'СКА',
-                team2: 'Динамо',
-                icon1: '🏒',
-                icon2: '🏒',
-                time: 'Сегодня 20:30',
-                odds: { win1: 1.85, draw: 4.20, win2: 4.10 },
-                live: false
-            },
-            {
-                id: 3,
-                league: 'NBA',
-                team1: 'Lakers',
-                team2: 'Warriors',
-                icon1: '🏀',
-                icon2: '🏀',
-                time: 'Сегодня 05:00',
-                odds: { win1: 1.95, draw: null, win2: 1.90 },
-                live: false
-            },
-            {
-                id: 4,
-                league: 'Лига Чемпионов',
-                team1: 'Реал Мадрид',
-                team2: 'Бавария',
-                icon1: '⚽',
-                icon2: '⚽',
-                time: 'Live 75'',
-                odds: { win1: 3.10, draw: 3.60, win2: 2.20 },
-                live: true
-            },
-            {
-                id: 5,
-                league: 'Английская Премьер-Лига',
-                team1: 'Манчестер Сити',
-                team2: 'Ливерпуль',
-                icon1: '⚽',
-                icon2: '⚽',
-                time: 'Live 32'',
-                odds: { win1: 2.05, draw: 3.30, win2: 3.50 },
-                live: true
-            }
-        ];
-
-        const wheelPrizes = [100, 0, 250, 0, 500, 0, 1000, 0];
-        const wheelColors = ['#00e676', '#1a2142', '#ffd700', '#1a2142', '#00e676', '#1a2142', '#ffd700', '#1a2142'];
-
-        function initWheel() {
-            const wheel = document.getElementById('wheel');
-            const segmentAngle = 360 / wheelPrizes.length;
-
-            wheelPrizes.forEach((prize, index) => {
-                const segment = document.createElement('div');
-                segment.className = 'wheel-segment';
-                segment.style.background = wheelColors[index];
-                segment.style.transform = `rotate(${index * segmentAngle}deg)`;
-
-                const text = document.createElement('div');
-                text.style.position = 'absolute';
-                text.style.top = '20%';
-                text.style.left = '70%';
-                text.style.transform = 'rotate(45deg)';
-                text.style.fontWeight = '700';
-                text.style.fontSize = '0.9rem';
-                text.textContent = prize === 0 ? '❌' : prize + '₽';
-
-                segment.appendChild(text);
-                wheel.appendChild(segment);
-            });
+        // Utility Functions
+        function showAlert(message, type = 'success') {
+            const alertEl = document.getElementById('alert');
+            alertEl.className = `alert alert--${type} active`;
+            alertEl.textContent = message;
+            setTimeout(() => alertEl.classList.remove('active'), 4000);
         }
 
-        function spinWheel() {
-            if (!canSpin) {
-                showNotification('❌ Подождите перед следующим вращением', 'error');
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+        }
+
+        function copyToClipboard(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('copied');
+                setTimeout(() => btn.classList.remove('copied'), 2000);
+                showAlert('Copied to clipboard!', 'success');
+            }).catch(() => showAlert('Failed to copy', 'error'));
+        }
+
+        // BASE64 CONVERTERS
+        function convertToBase64() {
+            const input = document.getElementById('base64Input').value;
+            if (!input) { showAlert('Please enter text', 'warning'); return; }
+            try {
+                const encoded = btoa(unescape(encodeURIComponent(input)));
+                document.getElementById('base64Output').value = encoded;
+                showAlert('Text encoded to Base64', 'success');
+            } catch (e) { showAlert('Encoding failed: ' + e.message, 'error'); }
+        }
+
+        function convertFromBase64() {
+            const input = document.getElementById('base64Input').value;
+            if (!input) { showAlert('Please enter Base64', 'warning'); return; }
+            try {
+                const decoded = decodeURIComponent(escape(atob(input)));
+                document.getElementById('base64Output').value = decoded;
+                showAlert('Base64 decoded', 'success');
+            } catch (e) { showAlert('Decoding failed: ' + e.message, 'error'); }
+        }
+
+        // URL CONVERTERS
+        function encodeURL() {
+            const input = document.getElementById('urlInput').value;
+            if (!input) { showAlert('Please enter URL', 'warning'); return; }
+            const encoded = encodeURIComponent(input);
+            document.getElementById('urlOutput').value = encoded;
+            showAlert('URL encoded', 'success');
+        }
+
+        function decodeURL() {
+            const input = document.getElementById('urlInput').value;
+            if (!input) { showAlert('Please enter URL', 'warning'); return; }
+            try {
+                const decoded = decodeURIComponent(input);
+                document.getElementById('urlOutput').value = decoded;
+                showAlert('URL decoded', 'success');
+            } catch (e) { showAlert('Decoding failed', 'error'); }
+        }
+
+        // JSON FORMATTER
+        function formatJSON() {
+            const input = document.getElementById('jsonInput').value;
+            if (!input) { showAlert('Please enter JSON', 'warning'); return; }
+            try {
+                const parsed = JSON.parse(input);
+                const formatted = JSON.stringify(parsed, null, 2);
+                document.getElementById('jsonOutput').value = formatted;
+                showAlert('JSON formatted', 'success');
+            } catch (e) { showAlert('Invalid JSON: ' + e.message, 'error'); }
+        }
+
+        function minifyJSON() {
+            const input = document.getElementById('jsonInput').value;
+            if (!input) { showAlert('Please enter JSON', 'warning'); return; }
+            try {
+                const parsed = JSON.parse(input);
+                const minified = JSON.stringify(parsed);
+                document.getElementById('jsonOutput').value = minified;
+                showAlert('JSON minified', 'success');
+            } catch (e) { showAlert('Invalid JSON', 'error'); }
+        }
+
+        // UNIT CONVERTER
+        const unitConversions = {
+            'm': 1, 'km': 1000, 'ft': 0.3048, 'mi': 1609.34,
+            'kg': 1, 'lb': 0.453592,
+            'c': null, 'f': null
+        };
+
+        function convertUnits() {
+            const value = parseFloat(document.getElementById('unitValue').value);
+            const from = document.getElementById('unitFrom').value;
+            const to = document.getElementById('unitTo').value;
+
+            if (isNaN(value)) { showAlert('Please enter a valid number', 'warning'); return; }
+
+            let result;
+            if (from === 'c' && to === 'f') result = (value * 9/5) + 32;
+            else if (from === 'f' && to === 'c') result = (value - 32) * 5/9;
+            else if (from === 'c' || to === 'c' || from === 'f' || to === 'f') {
+                showAlert('Can only convert C ↔ F for temperature', 'warning');
                 return;
-            }
-
-            if (balance < 500) {
-                showNotification('❌ Недостаточно средств для вращения', 'error');
-                return;
-            }
-
-            balance -= 500;
-            updateBalance();
-            canSpin = false;
-
-            const spinBtn = document.getElementById('spinBtn');
-            spinBtn.disabled = true;
-
-            const prizeIndex = Math.floor(Math.random() * wheelPrizes.length);
-            const segmentAngle = 360 / wheelPrizes.length;
-            const extraSpins = 5;
-            const finalRotation = (extraSpins * 360) + (prizeIndex * segmentAngle) + (segmentAngle / 2);
-
-            const wheel = document.getElementById('wheel');
-            wheel.style.transform = `rotate(${finalRotation}deg)`;
-
-            setTimeout(() => {
-                const prize = wheelPrizes[prizeIndex];
-                if (prize > 0) {
-                    balance += prize;
-                    updateBalance();
-                    showNotification(`🎉 Поздравляем! Вы выиграли ${prize}₽`, 'success');
-                } else {
-                    showNotification('😔 В этот раз не повезло. Попробуйте еще раз!', 'error');
-                }
-
-                spinCooldown = 300;
-                startSpinTimer();
-            }, 4000);
-        }
-
-        function startSpinTimer() {
-            const timerEl = document.getElementById('spinTimer');
-            const spinBtn = document.getElementById('spinBtn');
-
-            const interval = setInterval(() => {
-                spinCooldown--;
-                const minutes = Math.floor(spinCooldown / 60);
-                const seconds = spinCooldown % 60;
-                timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-
-                if (spinCooldown <= 0) {
-                    clearInterval(interval);
-                    canSpin = true;
-                    spinBtn.disabled = false;
-                    timerEl.textContent = 'Доступно!';
-                    showNotification('✅ Колесо фортуны снова доступно!', 'success');
-                }
-            }, 1000);
-        }
-
-        function renderMatches() {
-            const regularMatches = matches.filter(m => !m.live);
-            const liveMatches = matches.filter(m => m.live);
-
-            document.getElementById('matchesList').innerHTML = regularMatches.map(match => createMatchCard(match)).join('');
-            document.getElementById('liveMatchesList').innerHTML = liveMatches.map(match => createMatchCard(match)).join('');
-        }
-
-        function createMatchCard(match) {
-            return `
-                <div class="match-card">
-                    <div class="match-header">
-                        <div class="match-league">
-                            <i class="fas fa-shield-alt"></i>
-                            ${match.league}
-                            ${match.live ? '<span class="live-badge">LIVE</span>' : ''}
-                        </div>
-                        <div class="match-time">${match.time}</div>
-                    </div>
-                    <div class="match-teams">
-                        <div class="team">
-                            <div class="team-logo">${match.icon1}</div>
-                            <div class="team-name">${match.team1}</div>
-                        </div>
-                        <div class="vs">VS</div>
-                        <div class="team">
-                            <div class="team-logo">${match.icon2}</div>
-                            <div class="team-name">${match.team2}</div>
-                        </div>
-                    </div>
-                    <div class="odds-section">
-                        <div class="odd-btn" onclick="addToBetslip(${match.id}, 'win1', ${match.odds.win1})">
-                            <div class="odd-label">П1</div>
-                            <div class="odd-value">${match.odds.win1}</div>
-                        </div>
-                        ${match.odds.draw ? `
-                        <div class="odd-btn" onclick="addToBetslip(${match.id}, 'draw', ${match.odds.draw})">
-                            <div class="odd-label">X</div>
-                            <div class="odd-value">${match.odds.draw}</div>
-                        </div>
-                        ` : '<div></div>'}
-                        <div class="odd-btn" onclick="addToBetslip(${match.id}, 'win2', ${match.odds.win2})">
-                            <div class="odd-label">П2</div>
-                            <div class="odd-value">${match.odds.win2}</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function addToBetslip(matchId, outcome, odds) {
-            const match = matches.find(m => m.id === matchId);
-            const existing = betslip.find(b => b.matchId === matchId);
-
-            if (existing) {
-                existing.outcome = outcome;
-                existing.odds = odds;
-                showNotification('✏️ Ставка обновлена', 'info');
             } else {
-                betslip.push({
-                    matchId,
-                    match: `${match.team1} - ${match.team2}`,
-                    outcome: outcome === 'win1' ? match.team1 : outcome === 'win2' ? match.team2 : 'Ничья',
-                    odds
-                });
-                showNotification('✅ Ставка добавлена в купон', 'success');
+                const baseValue = value * unitConversions[from];
+                result = baseValue / unitConversions[to];
             }
 
-            renderBetslip();
+            document.getElementById('unitResult').textContent = `${value} ${from} = ${result.toFixed(4)} ${to}`;
+            document.getElementById('unitResult').style.display = 'block';
         }
 
-        function removeBet(matchId) {
-            betslip = betslip.filter(b => b.matchId !== matchId);
-            renderBetslip();
-            showNotification('🗑️ Ставка удалена', 'info');
-        }
-
-        function clearBetslip() {
-            betslip = [];
-            renderBetslip();
-            showNotification('🗑️ Купон очищен', 'info');
-        }
-
-        function renderBetslip() {
-            const content = document.getElementById('betslipContent');
-            const summary = document.getElementById('betSummary');
-
-            if (betslip.length === 0) {
-                content.innerHTML = '<p style="text-align: center; color: var(--text-gray); padding: 2rem;">Выберите события для ставки</p>';
-                summary.style.display = 'none';
-                return;
-            }
-
-            content.innerHTML = betslip.map(bet => `
-                <div class="bet-item">
-                    <div class="bet-match">${bet.match}</div>
-                    <div class="bet-selection">
-                        <span>${bet.outcome}</span>
-                        <span>${bet.odds}</span>
-                    </div>
-                    <span class="remove-bet" onclick="removeBet(${bet.matchId})">
-                        <i class="fas fa-times"></i> Удалить
-                    </span>
-                </div>
-            `).join('');
-
-            summary.style.display = 'block';
-            updateBetSummary();
-        }
-
-        function updateBetSummary() {
-            const totalOdds = betslip.reduce((acc, bet) => acc * bet.odds, 1).toFixed(2);
-            const amount = parseFloat(document.getElementById('betAmount').value) || 0;
-            const potentialWin = (amount * totalOdds).toFixed(2);
-
-            document.getElementById('totalOdds').textContent = totalOdds;
-            document.getElementById('potentialWin').textContent = `${potentialWin} ₽`;
-            document.getElementById('totalPayout').textContent = `${potentialWin} ₽`;
-        }
-
-        document.getElementById('betAmount')?.addEventListener('input', updateBetSummary);
-
-        function placeBet() {
-            const amount = parseFloat(document.getElementById('betAmount').value);
-
-            if (!amount || amount < 10) {
-                showNotification('❌ Минимальная сумма ставки 10₽', 'error');
-                return;
-            }
-
-            if (amount > balance) {
-                showNotification('❌ Недостаточно средств', 'error');
-                return;
-            }
-
-            balance -= amount;
-            updateBalance();
-
-            const totalOdds = betslip.reduce((acc, bet) => acc * bet.odds, 1);
-            const isWin = Math.random() > 0.4;
-            const winAmount = isWin ? (amount * totalOdds).toFixed(2) : 0;
-
-            if (isWin) {
-                balance += parseFloat(winAmount);
-                updateBalance();
-            }
-
-            betHistory.unshift({
-                bets: [...betslip],
-                amount,
-                odds: totalOdds.toFixed(2),
-                result: isWin ? 'win' : 'lose',
-                winAmount,
-                time: new Date().toLocaleTimeString('ru-RU')
-            });
-
-            renderBetHistory();
-            clearBetslip();
-
-            if (isWin) {
-                showNotification(`🎉 Поздравляем! Вы выиграли ${winAmount}₽`, 'success');
-            } else {
-                showNotification('😔 К сожалению, ставка не сыграла', 'error');
-            }
-        }
-
-        function renderBetHistory() {
-            const historyEl = document.getElementById('betHistory');
-
-            if (betHistory.length === 0) {
-                historyEl.innerHTML = '<p style="text-align: center; color: var(--text-gray); padding: 1rem;">История пуста</p>';
-                return;
-            }
-
-            historyEl.innerHTML = betHistory.slice(0, 10).map(bet => `
-                <div class="history-item">
-                    <div>
-                        <div style="font-weight: 600; margin-bottom: 0.3rem;">
-                            ${bet.bets.map(b => b.outcome).join(', ')}
-                        </div>
-                        <div style="font-size: 0.85rem; color: var(--text-gray);">
-                            Коэф: ${bet.odds} • ${bet.time}
-                        </div>
-                    </div>
-                    <div style="text-align: right;">
-                        <div style="font-weight: 700;" class="${bet.result}">
-                            ${bet.result === 'win' ? '+' : '-'}${bet.result === 'win' ? bet.winAmount : bet.amount}₽
-                        </div>
-                        <div style="font-size: 0.85rem; color: var(--text-gray);">
-                            ${bet.result === 'win' ? 'Выигрыш' : 'Проигрыш'}
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function updateBalance() {
-            document.getElementById('userBalance').textContent = balance.toLocaleString('ru-RU');
-        }
-
-        function openModal(type) {
-            document.getElementById(type + 'Modal').classList.add('active');
-        }
-
-        function closeModal(type) {
-            document.getElementById(type + 'Modal').classList.remove('active');
-        }
-
-        function setDepositAmount(amount) {
-            document.getElementById('depositAmount').value = amount;
-        }
-
-        function processDeposit() {
-            const amount = parseFloat(document.getElementById('depositAmount').value);
-
-            if (!amount || amount < 100) {
-                showNotification('❌ Минимальная сумма пополнения 100₽', 'error');
-                return;
-            }
-
-            balance += amount;
-            updateBalance();
-            closeModal('deposit');
-            showNotification(`✅ Счет пополнен на ${amount}₽`, 'success');
-        }
-
-        function showNotification(message, type) {
-            const notification = document.getElementById('notification');
-            notification.textContent = message;
-            notification.classList.add('show');
-
-            setTimeout(() => {
-                notification.classList.remove('show');
-            }, 3000);
-        }
-
-        window.addEventListener('click', (e) => {
-            if (e.target.classList.contains('modal')) {
-                e.target.classList.remove('active');
-            }
+        // PASSWORD GENERATOR
+        document.getElementById('passLength').addEventListener('input', (e) => {
+            document.getElementById('lengthValue').textContent = e.target.value;
         });
 
-        initWheel();
-        renderMatches();
-        renderBetHistory();
+        function generatePassword() {
+            const length = parseInt(document.getElementById('passLength').value);
+            const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lower = 'abcdefghijklmnopqrstuvwxyz';
+            const numbers = '0123456789';
+            const symbols = '!@#$%^&*_+-=[]{}|;:,.<>?';
 
-        setInterval(() => {
-            matches.forEach(match => {
-                if (match.live) {
-                    match.odds.win1 = (match.odds.win1 + (Math.random() - 0.5) * 0.2).toFixed(2);
-                    match.odds.win2 = (match.odds.win2 + (Math.random() - 0.5) * 0.2).toFixed(2);
-                    if (match.odds.draw) {
-                        match.odds.draw = (match.odds.draw + (Math.random() - 0.5) * 0.2).toFixed(2);
-                    }
+            let chars = '';
+            if (document.getElementById('passUpper').checked) chars += upper;
+            if (document.getElementById('passLower').checked) chars += lower;
+            if (document.getElementById('passNumbers').checked) chars += numbers;
+            if (document.getElementById('passSymbols').checked) chars += symbols;
+
+            if (!chars) { showAlert('Select at least one character type', 'warning'); return; }
+
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            document.getElementById('generatedPass').value = password;
+            showAlert('Password generated', 'success');
+        }
+
+        // UUID GENERATOR
+        function generateUUID() {
+            const version = document.getElementById('uuidVersion').value;
+            let uuid;
+
+            if (version === '4') {
+                uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+                    const r = Math.random() * 16 | 0;
+                    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                    return v.toString(16);
+                });
+            } else {
+                const now = new Date().getTime();
+                uuid = `${now.toString(16).padStart(12, '0')}-1000-${Math.random().toString(16).substr(2, 3)}-${Math.random().toString(16).substr(2, 3)}-${Math.random().toString(16).substr(2, 12)}`;
+            }
+
+            document.getElementById('uuidOutput').textContent = uuid;
+            document.getElementById('uuidResults').style.display = 'grid';
+            showAlert('UUID generated', 'success');
+        }
+
+        // COLOR GENERATOR
+        function generateColors() {
+            const type = document.getElementById('colorType').value;
+            const colors = [];
+
+            if (type === 'random') {
+                for (let i = 0; i < 6; i++) {
+                    colors.push('#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0'));
                 }
-            });
-            renderMatches();
-        }, 5000);
+            } else if (type === 'harmony') {
+                const base = Math.floor(Math.random() * 360);
+                for (let i = 0; i < 6; i++) {
+                    const hue = (base + (i * 60)) % 360;
+                    colors.push(`hsl(${hue}, 70%, 50%)`);
+                }
+            } else {
+                const color1 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+                const color2 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+                for (let i = 0; i < 6; i++) {
+                    colors.push(`linear-gradient(to right, ${color1}, ${color2})`);
+                }
+            }
+
+            const result = document.getElementById('colorResult');
+            result.innerHTML = colors.map((c, i) => `
+                <div style="background: ${c}; height: 80px; border-radius: 8px; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 250ms;" onclick="copyToClipboard('${c}', event.target)" title="Click to copy">
+                    <span style="font-size: 11px; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.5); background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 4px;">${c.substring(0, 20)}</span>
+                </div>
+            `).join('');
+
+            showAlert('Palette generated', 'success');
+        }
+
+        // RANDOM GENERATOR
+        function generateRandom() {
+            const type = document.getElementById('randomType').value;
+            const min = parseInt(document.getElementById('minValue').value);
+            const max = parseInt(document.getElementById('maxValue').value);
+
+            let result;
+            if (type === 'number') {
+                result = Math.floor(Math.random() * (max - min + 1)) + min;
+            } else if (type === 'dice') {
+                result = Math.floor(Math.random() * 6) + 1;
+            } else if (type === 'coin') {
+                result = Math.random() < 0.5 ? 'Heads' : 'Tails';
+            }
+
+            document.getElementById('randomResult').textContent = result;
+            document.getElementById('randomResult').style.display = 'block';
+        }
+
+        // CALCULATOR
+        let calcInput = '0';
+
+        function updateCalcDisplay() {
+            document.getElementById('calcDisplay').textContent = calcInput;
+        }
+
+        function appendCalc(value) {
+            if (calcInput === '0' && value !== '.') calcInput = '';
+            calcInput += value;
+            updateCalcDisplay();
+        }
+
+        function calculateResult() {
+            try {
+                calcInput = String(eval(calcInput));
+                updateCalcDisplay();
+            } catch { showAlert('Invalid calculation', 'error'); calcInput = '0'; updateCalcDisplay(); }
+        }
+
+        function clearCalc() {
+            calcInput = '0';
+            updateCalcDisplay();
+        }
+
+        // AGE CALCULATOR
+        function calculateAge() {
+            const birthDate = new Date(document.getElementById('birthDate').value);
+            if (!document.getElementById('birthDate').value) { showAlert('Please select a date', 'warning'); return; }
+
+            const today = new Date();
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+
+            if (days < 0) { months--; days += 30; }
+            if (months < 0) { years--; months += 12; }
+
+            document.getElementById('ageYears').textContent = years;
+            document.getElementById('ageMonths').textContent = months;
+            document.getElementById('ageDays').textContent = days;
+            document.getElementById('ageResult').style.display = 'block';
+        }
+
+        // PERCENTAGE CALCULATOR
+        function calcPercentageOf() {
+            const base = parseFloat(document.getElementById('baseValue').value);
+            const pct = parseFloat(document.getElementById('percentage').value);
+            if (isNaN(base) || isNaN(pct)) { showAlert('Enter valid numbers', 'warning'); return; }
+            const result = (base * pct) / 100;
+            document.getElementById('percentResult').textContent = `${pct}% of ${base} = ${result.toFixed(2)}`;
+            document.getElementById('percentResult').style.display = 'block';
+        }
+
+        function calcPercentageIncrease() {
+            const base = parseFloat(document.getElementById('baseValue').value);
+            const pct = parseFloat(document.getElementById('percentage').value);
+            if (isNaN(base) || isNaN(pct)) { showAlert('Enter valid numbers', 'warning'); return; }
+            const result = base + (base * pct / 100);
+            document.getElementById('percentResult').textContent = `${base} + ${pct}% = ${result.toFixed(2)}`;
+            document.getElementById('percentResult').style.display = 'block';
+        }
+
+        function calcPercentageDecrease() {
+            const base = parseFloat(document.getElementById('baseValue').value);
+            const pct = parseFloat(document.getElementById('percentage').value);
+            if (isNaN(base) || isNaN(pct)) { showAlert('Enter valid numbers', 'warning'); return; }
+            const result = base - (base * pct / 100);
+            document.getElementById('percentResult').textContent = `${base} - ${pct}% = ${result.toFixed(2)}`;
+            document.getElementById('percentResult').style.display = 'block';
+        }
+
+        // DISCOUNT CALCULATOR
+        function calculateDiscount() {
+            const price = parseFloat(document.getElementById('originalPrice').value);
+            const discount = parseFloat(document.getElementById('discountPercent').value);
+            if (isNaN(price) || isNaN(discount)) { showAlert('Enter valid numbers', 'warning'); return; }
+            const amount = (price * discount) / 100;
+            const final = price - amount;
+            document.getElementById('discountAmount').textContent = '$' + amount.toFixed(2);
+            document.getElementById('finalPrice').textContent = '$' + final.toFixed(2);
+            document.getElementById('discountResult').style.display = 'block';
+        }
+
+        // TEXT ANALYZER
+        function analyzeText() {
+            const text = document.getElementById('analyzeInput').value;
+            const chars = text.length;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const lines = text ? text.split('\n').length : 0;
+            const readTime = Math.ceil(words / 200) || 0;
+
+            document.getElementById('charCount').textContent = chars;
+            document.getElementById('wordCount').textContent = words;
+            document.getElementById('lineCount').textContent = lines;
+            document.getElementById('readTime').textContent = (readTime === 0 ? '<1m' : readTime + 'm');
+        }
+
+        // CASE CONVERTER
+        function convertCase(type) {
+            const input = document.getElementById('caseInput').value;
+            let output;
+
+            if (type === 'upper') output = input.toUpperCase();
+            else if (type === 'lower') output = input.toLowerCase();
+            else if (type === 'title') output = input.replace(/\b\w/g, c => c.toUpperCase());
+            else if (type === 'toggle') output = input.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join('');
+
+            document.getElementById('caseOutput').value = output;
+        }
+
+        // REVERSE TEXT
+        function reverseText() {
+            const input = document.getElementById('reverseInput').value;
+            const output = input.split('').reverse().join('');
+            document.getElementById('reverseOutput').value = output;
+        }
+
+        // REMOVE DUPLICATES
+        function removeDuplicates() {
+            const input = document.getElementById('dedupeInput').value;
+            const lines = input.split('\n').filter(Boolean);
+            const unique = [...new Set(lines)];
+            document.getElementById('dedupeOutput').value = unique.join('\n');
+            showAlert('Duplicates removed', 'success');
+        }
+
+        // Tab Navigation
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            showAlert('Welcome to Utility Vault! Select a tool to get started.', 'success');
+        });
     </script>
 </body>
 </html>
